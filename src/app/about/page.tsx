@@ -134,7 +134,7 @@ export default async function AboutPage() {
           <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-10">
             <Button asChild variant="accent"><Link href="/contact">Start a project</Link></Button>
             <Button asChild variant="secondary"><Link href="/careers">Work with us</Link></Button>
-            <a href={env.NEXT_PUBLIC_PORTFOLIO_URL} className="text-[0.9rem] text-[var(--accent)] hover:underline">
+            <a href={env.portfolioUrl} className="text-[0.9rem] text-[var(--accent)] hover:underline">
               Meet the founder →
             </a>
           </div>

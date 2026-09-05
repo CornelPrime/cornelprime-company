@@ -46,7 +46,7 @@ export async function SiteFooter() {
             {settings.motto ?? 'Built from first principles.'}
           </p>
           <a
-            href={env.NEXT_PUBLIC_PORTFOLIO_URL}
+            href={env.portfolioUrl}
             className="text-[0.85rem] text-[var(--accent)] hover:underline"
           >
             Founder&rsquo;s portfolio →

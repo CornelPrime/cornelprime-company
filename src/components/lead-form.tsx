@@ -18,10 +18,13 @@ type State = { status: 'idle' | 'sending' | 'sent' | 'error'; message?: string }
 export function LeadForm({ defaultService }: { defaultService?: string }) {
   const [state, setState] = useState<State>({ status: 'idle' });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // Time on screen before submit — a form completed in under two seconds
-  // was not completed by a person.
-  const mountedAt = useRef<number>(Date.now());
-  useEffect(() => { mountedAt.current = Date.now(); }, []);
+  // Time on screen before submit — a form completed in under two seconds was
+  // not completed by a person. Seeded in an effect rather than during render:
+  // Date.now() is impure, and a re-render would silently reset the baseline.
+  const mountedAt = useRef<number>(0);
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,11 +44,13 @@ export function LeadForm({ defaultService }: { defaultService?: string }) {
       timeline: String(form.get('timeline') ?? '') || undefined,
       message: String(form.get('message') ?? ''),
       website: String(form.get('website') ?? ''),
-      elapsedMs: Date.now() - mountedAt.current,
+      // 0 means the effect has not run yet; send nothing rather than a bogus
+      // elapsed time that would trip the server's bot heuristic.
+      elapsedMs: mountedAt.current > 0 ? Date.now() - mountedAt.current : undefined,
     };
 
     try {
-      const res = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/v1/leads`, {
+      const res = await fetch(`${env.apiUrl}/api/v1/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

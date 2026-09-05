@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {
-  Badge, Button, Card, CardBody, CardDescription, CardTitle, Container, Section,
+  Button, Card, CardBody, CardDescription, CardTitle, Container, Section,
 } from '@cornelprime/ui';
 import { api, safe, type PostSummary, type ServiceSummary, type Settings } from '@/lib/api';
 import { siteUrl } from '@/lib/env';
