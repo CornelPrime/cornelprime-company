@@ -5,6 +5,7 @@ const NAV = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
+  { href: '/team', label: 'Team' },
   { href: '/careers', label: 'Careers' },
   { href: '/insights', label: 'Insights' },
 ];

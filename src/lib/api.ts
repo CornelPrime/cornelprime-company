@@ -8,4 +8,5 @@ export type {
   PageMeta, MediaAsset, PostSummary, Post, Tag,
   ServiceSummary, Service, Settings, Redirect,
   Metric, Decision, CaseStudySummary, CaseStudy, CaseStudyDomain, AdjacentCaseStudies,
+  TeamMember, Testimonial,
 } from '@cornelprime/ui/site';

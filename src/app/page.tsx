@@ -1,8 +1,12 @@
 import Link from 'next/link';
 import {
   Button, Card, CardBody, CardDescription, CardTitle, Container, Section,
+  TestimonialCard,
 } from '@cornelprime/ui';
-import { api, safe, type PostSummary, type ServiceSummary, type Settings } from '@/lib/api';
+import {
+  api, safe,
+  type PostSummary, type ServiceSummary, type Settings, type Testimonial,
+} from '@/lib/api';
 import { siteUrl } from '@/lib/env';
 
 export const revalidate = 300;
@@ -15,10 +19,11 @@ const PROCESS = [
 ];
 
 export default async function HomePage() {
-  const [services, settings, { data: posts }] = await Promise.all([
+  const [services, settings, { data: posts }, testimonials] = await Promise.all([
     safe(() => api.services.list(), [] as ServiceSummary[]),
     safe(() => api.settings.get(), {} as Settings),
     safe(() => api.posts.list({ limit: 3 }), { data: [] as PostSummary[] }),
+    safe(() => api.testimonials.list({ featured: true }), [] as Testimonial[]),
   ]);
 
   const jsonLd = {
@@ -129,6 +134,23 @@ export default async function HomePage() {
           </ol>
         </Container>
       </Section>
+
+      {/* The whole block disappears when there are no published quotes. A
+          placeholder testimonial is worse than no testimonial. */}
+      {testimonials.length > 0 && (
+        <Section className="border-t border-[var(--border)]">
+          <Container>
+            <h2 className="font-display text-[length:var(--text-display-lg)] tracking-tight">
+              What clients say
+            </h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {testimonials.slice(0, 2).map((t) => (
+                <TestimonialCard key={t.id} testimonial={t} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {posts.length > 0 && (
         <Section className="border-t border-[var(--border)]">
