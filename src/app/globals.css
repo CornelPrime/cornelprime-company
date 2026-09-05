@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@cornelprime/ui/styles";
+
+@source "../../node_modules/@cornelprime/ui/dist";
+
+/*
+ * Company personality: light-first, spacious, credible. Shares every primitive
+ * with the portfolio and diverges only in display face and density.
+ */
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
