@@ -34,7 +34,7 @@ export function Footer() {
           <Mark size={104} />
           <ul>{services.map((s) => <li key={s.slug}><a href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul>
           <ul>
-            <li><a href="/about">About</a></li><li><a href="/brand">Logo and brand</a></li>
+            <li><a href="/about">About</a></li>
             <li><a href="/legal/privacy">Privacy</a></li><li><a href="/legal/terms">Terms</a></li>
           </ul>
           <ul>
