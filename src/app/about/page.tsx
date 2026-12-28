@@ -1,145 +1,57 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Button, Container, Prose, Section } from '@cornelprime/ui';
-import { api, safe, type Settings } from '@/lib/api';
-import { env, siteUrl } from '@/lib/env';
-
-export const revalidate = 300;
+import { Construction } from '@/components/construction';
+import { company, experience, founder } from '@/content/company';
 
 export const metadata: Metadata = {
   title: 'About',
-  description:
-    'Cornelprime Technologies Ltd — a Nigerian software engineering company registered in Abuja, building backend systems, cloud infrastructure and the engineering practice around them.',
+  description: `${company.legal} is a software company registered in Abuja, Nigeria, and led by ${founder.name}.`,
   alternates: { canonical: '/about' },
 };
 
-/** From the CAC memorandum objects, in buyer language. */
-const OBJECTS = [
-  'Software development — design, build, deployment and maintenance of mobile and web applications, enterprise systems and digital platforms',
-  'Information technology consulting — cloud computing, DevOps, systems integration, networking, cybersecurity and digital transformation',
-  'Artificial intelligence, data and emerging technologies — machine learning, natural language processing, data analytics and related solutions',
-  'Technology training, research and capacity building — software engineering training, digital literacy and applied research',
+const RULES: [string, string][] = [
+  ['We write our decisions down', 'Every important choice is recorded with its reason and its cost, so nobody has to guess later.'],
+  ['We’ll tell you when you need less', 'If a smaller thing solves the problem, we say so before we invoice for the bigger one.'],
+  ['We plan for the day we leave', 'Accounts are in your name, the steps are written down, and your team can carry on without us.'],
 ];
 
-export default async function AboutPage() {
-  const settings = await safe(() => api.settings.get(), {} as Settings);
-  const c = settings.credentials;
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Cornelprime Technologies Ltd',
-    url: siteUrl,
-    foundingDate: c?.incorporated ?? '2025-10-08',
-    ...(c?.rcNumber ? { identifier: `RC ${c.rcNumber}` } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: c?.address ?? 'Abuja',
-      addressLocality: 'Abuja',
-      addressRegion: 'FCT',
-      addressCountry: 'NG',
-    },
-  };
-
+export default function About() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <Section>
-        <Container>
-          <h1 className="max-w-3xl font-display text-[length:var(--text-display-lg)] tracking-tight">
-            A software company that writes its decisions down
-          </h1>
-
-          <div className="mt-12 grid gap-14 lg:grid-cols-[1.4fr_1fr]">
-            <Prose>
-              <p>
-                Cornelprime Technologies Ltd was incorporated in Abuja in October 2025. It
-                exists because too much software in this market is delivered without anyone
-                being able to explain why it was built that way — and that bill always
-                arrives later, usually at the worst possible moment.
-              </p>
-              <h2>What we do</h2>
-              <p>
-                We build and operate backend systems, cloud infrastructure and the
-                engineering practice around them. Sometimes that means writing the software.
-                Sometimes it means reviewing an architecture, fixing a deployment pipeline, or
-                training the team that will own it after we leave.
-              </p>
-              <h2>How we work</h2>
-              <p>
-                Every engagement produces artefacts you keep whether or not you keep working
-                with us: a scoping document, architecture decision records with the trade-offs
-                named, and a runbook your team can operate from. If we think you don&rsquo;t
-                need what you asked for, we say so before invoicing for it.
-              </p>
-              <h2>Registered scope</h2>
-              <p>Our incorporation covers four areas of activity:</p>
-              <ul>
-                {OBJECTS.map((o) => <li key={o}>{o}</li>)}
-              </ul>
-            </Prose>
-
-            <aside>
-              <div className="sticky top-28 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-raised)] p-6">
-                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)]">
-                  Company details
-                </h2>
-                <dl className="mt-4 space-y-3.5 text-[0.875rem]">
-                  <div>
-                    <dt className="text-[var(--fg-muted)]">Registered name</dt>
-                    <dd className="font-medium">Cornelprime Technologies Ltd</dd>
-                  </div>
-                  {c?.rcNumber && (
-                    <div>
-                      <dt className="text-[var(--fg-muted)]">RC number</dt>
-                      <dd className="font-mono font-medium">{c.rcNumber}</dd>
-                    </div>
-                  )}
-                  {c?.incorporated && (
-                    <div>
-                      <dt className="text-[var(--fg-muted)]">Incorporated</dt>
-                      <dd className="font-medium">
-                        {new Date(c.incorporated).toLocaleDateString('en-GB', {
-                          day: 'numeric', month: 'long', year: 'numeric',
-                        })}
-                      </dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt className="text-[var(--fg-muted)]">Type</dt>
-                    <dd className="font-medium">Private company limited by shares</dd>
-                  </div>
-                  {c?.scuml && (
-                    <div>
-                      <dt className="text-[var(--fg-muted)]">Compliance</dt>
-                      <dd className="font-medium">SCUML registered</dd>
-                    </div>
-                  )}
-                  {c?.address && (
-                    <div>
-                      <dt className="text-[var(--fg-muted)]">Registered office</dt>
-                      <dd className="font-medium not-italic leading-relaxed">{c.address}</dd>
-                    </div>
-                  )}
-                </dl>
-                <p className="mt-5 text-[0.75rem] leading-relaxed text-[var(--fg-muted)]">
-                  These are matters of public record with the Corporate Affairs Commission.
-                  We publish them so procurement does not have to ask.
-                </p>
-              </div>
-            </aside>
+      <div className="opening">
+        <div className="wrap split">
+          <div>
+            <h1>A software company that can explain itself</h1>
+            <p>Too much software is delivered without anyone able to say why it was built that way. The bill for that arrives later. We started Cornelprime to work differently.</p>
           </div>
-
-          <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-10">
-            <Button asChild variant="accent"><Link href="/contact">Start a project</Link></Button>
-            <Button asChild variant="secondary"><Link href="/careers">Work with us</Link></Button>
-            <a href={env.portfolioUrl} className="text-[0.9rem] text-[var(--accent)] hover:underline">
-              Meet the founder →
-            </a>
-          </div>
-        </Container>
-      </Section>
+          <Construction />
+        </div>
+      </div>
+      <div className="paper">
+      <section className="band wrap">
+        <h2>What you can hold us to</h2>
+        <dl className="gets gets-3">{RULES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      </section>
+      <section className="band wrap halves">
+        <h2>Led by {founder.name}</h2>
+        <div className="prose">
+          <p>Cornelius is an engineering manager and software architect. Before and alongside Cornelprime, that has meant:</p>
+          <dl className="facts">{experience.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <p>Cornelprime is a small, founder-led company. When a project needs more hands we bring in specialists we know, and tell you who they are.</p>
+          <p className="links"><a className="go" href={founder.site}>See Cornelius’s own work</a><a className="go" href={founder.linkedin}>LinkedIn</a></p>
+        </div>
+      </section>
+      <section className="band wrap halves">
+        <h2>For your records</h2>
+        <dl className="facts">
+          <div><dt>Registered name</dt><dd>{company.legal}</dd></div>
+          <div><dt>RC number</dt><dd>{company.rc}</dd></div>
+          <div><dt>Incorporated</dt><dd>{company.incorporated}</dd></div>
+          <div><dt>Company type</dt><dd>{company.type}</dd></div>
+          <div><dt>Anti-money-laundering</dt><dd>Registered with SCUML</dd></div>
+          <div><dt>Based in</dt><dd>{company.place}</dd></div>
+        </dl>
+      </section>
+      </div>
     </>
   );
 }

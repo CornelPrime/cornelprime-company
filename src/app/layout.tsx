@@ -1,57 +1,33 @@
 import type { Metadata, Viewport } from 'next';
-import { themeScript } from '@cornelprime/ui';
-import { fontVariables } from '@/lib/fonts';
+import localFont from 'next/font/local';
+import { Footer, Header } from '@/components/site';
+import { company } from '@/content/company';
 import { siteUrl } from '@/lib/env';
-import { SiteHeader } from '@/components/site-header';
-import { SiteFooter } from '@/components/site-footer';
-// Installs the error reporter before anything renders.
-import '@/lib/observability';
 import './globals.css';
+
+/** Served from this repo, so no page depends on a font service. */
+const sans = localFont({ src: '../fonts/familjen-grotesk.woff2', weight: '400 700', variable: '--font', display: 'swap' });
+
+const description = 'Cornelprime is a software company in Abuja. We design, build and run web and mobile products, the systems behind them and the cloud they live on.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: 'Cornelprime Technologies — Built from first principles',
-    template: '%s · Cornelprime Technologies',
-  },
-  description:
-    'Cornelprime Technologies builds and operates software for teams that cannot afford to guess — backend systems, cloud infrastructure and the engineering practice around them. Abuja, Nigeria.',
-  alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } },
-  openGraph: {
-    type: 'website',
-    siteName: 'Cornelprime Technologies',
-    locale: 'en_NG',
-    url: siteUrl,
-  },
+  title: { default: 'Cornelprime | Software built from first principles', template: '%s | Cornelprime' },
+  description,
+  openGraph: { type: 'website', siteName: company.name, locale: 'en_NG', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Cornelprime. Software built from first principles.' }] },
   twitter: { card: 'summary_large_image' },
-  robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F4EF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0F19' },
-  ],
-};
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#07231b' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="min-h-dvh flex flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--accent-fg)]"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+    <html lang="en" className={sans.variable}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

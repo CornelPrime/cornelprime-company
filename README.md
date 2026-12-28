@@ -1,36 +1,38 @@
 # cornelprime-company
 
-Next.js 15 (App Router) — `cornelprime.com`. Light-first, spacious, credible: the site is
-optimised for a buyer deciding whether to trust the company with money.
+The website of Cornelprime Technologies Ltd.
+
+It is a static site with no API, database, analytics or font service. `pnpm build` writes plain files to `out/`.
 
 ## Run
 
 ```bash
-cp .env.example .env.local
 pnpm install
-pnpm dev            # → http://localhost:47091
+pnpm dev          # http://localhost:47091
+pnpm build        # writes out/
+pnpm start        # serves out/ on :3000 with the production security headers
 ```
 
-The API must be up (`cd ../cornelprime-infra && ./scripts/up.sh`).
+## Change the content
 
-## Shares everything with the portfolio except personality
+| What | Where |
+|---|---|
+| Contact details, registration, founder, how we work | `src/content/company.ts` |
+| Services | `src/content/services.ts` |
+| Logo | `src/components/logo.tsx`, `src/app/icon.svg`, and files to share in `public/brand` |
+| Where the drawing looks, and its notes | `src/drawing/views.ts` |
+| What is drawn, and how it moves | `src/drawing/engine.ts` |
+| Colours and type | The variables at the top of `src/app/globals.css` |
 
-Same `@cornelprime/ui` primitives, same tokens, same API client. The company site diverges
-in exactly two ways, per the design system: **Space Grotesk** as the display face (the
-portfolio uses Instrument Serif) and a **light-first, roomier** default.
+After changing the drawing or the logo, build and start the site, then run `SITE=http://localhost:3000 pnpm pictures`. It retakes
+the link preview and the home-screen icon, using the Chrome on your computer. Build again afterwards.
 
-## Notable
+## Checks
 
-- **Credentials come from the database**, not hard-coded JSX — RC number, incorporation date,
-  SCUML status and registered address render from `SiteSetting` rows, so they change without
-  a deploy.
-- **The lead form is the revenue path** and is defended accordingly: an off-screen honeypot
-  (not `display:none`, which bots detect), a time-to-submit floor, and a server-side rate
-  limit of 5/hour per IP. A submission that fails those checks is accepted and silently
-  classified as spam — telling a bot it failed just makes it try again differently.
-- **JSON-LD**: `Organization` on home and about, `Service` plus `FAQPage` on service pages.
-- **Legal pages are honest drafts** — clearly marked as not lawyer-reviewed.
+`pnpm lint`, `pnpm typecheck` and `pnpm check:out`. The last one fails if a built page loads anything from another origin,
+ships over 120 kB of script or has a broken internal link.
 
-## Placeholder
+## Deploy
 
-`/work` and `/careers` have real empty states pending the case-study and jobs endpoints.
+Netlify, set up by `netlify.toml`: build command, output folder and security headers. The site reads its own address from
+Netlify while building, so a custom domain needs no code change: add it in Netlify and deploy again.
